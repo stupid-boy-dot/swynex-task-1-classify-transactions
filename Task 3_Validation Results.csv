@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Accepted: 160 rows, 80 journals, Dr = Cr = 26,000; assets 4,750 = liabilities 2,400 + equity 2,350","Exit 0; rows: 160; journals: 80; total_debit: 26,000.0; total_credit: 26,000.0; net_profit: 2,350.0; total_assets: 4,750.0; total_liabilities: 2,400.0; equity: 2,350.0; statements written: yes",PASS,validation/logs/T01.log
+T02,Missing or empty input,Rejected as EMPTY; no statements written,Exit 2; EMPTY: file has no data rows; statements written: no,PASS,validation/logs/T02.log
+T03,Constraint violation,Rejected: JE-0003 unbalanced by 1; no statements written,Exit 2; UNBALANCED: journal JE-0003 debit 201.00 != credit 200.00; statements written: no,PASS,validation/logs/T03.log
+T04,Missing value in one field,Rejected naming line 6; blank not replaced with zero,Exit 2; MISSING: line 6 (ENTRY-0005) blank debit; statements written: no,PASS,validation/logs/T04.log
+T05,Duplicate entry identifier,Rejected naming the repeated ID; no statements written,Exit 2; DUPLICATE: line 6 repeats entry_id ENTRY-0004; statements written: no,PASS,validation/logs/T05.log
