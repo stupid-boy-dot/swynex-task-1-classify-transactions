@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Accepted; 41 exceptions: R02 3, R03 2, R04 5, R05 9, R06 21, R07 1, R01 0 (counts derived independently from Task 3 analysis)",Exit 0; exceptions: 41; R01: 0; R02: 3; R03: 2; R04: 5; R05: 9; R06: 21; R07: 1; register rows: 41,PASS,validation/logs/T01.log
+T02,Missing or empty input,Rejected as EMPTY; no register written,Exit 2; EMPTY: file has no data rows; register rows: none written,PASS,validation/logs/T02.log
+T03,Constraint violation,Accepted; one new Critical exception R01 for JE-0003 (difference 1.00); total 42,Exit 0; exceptions: 42; R01: 1; R01 row: JE-0003 severity Critical amount 1.0; register rows: 42,PASS,validation/logs/T03.log
+T04,Missing value in one field,Rejected naming line 6; blank not replaced with zero; no register written,Exit 2; MISSING: line 6 (ENTRY-0005) blank debit; register rows: none written,PASS,validation/logs/T04.log
+T05,"Clean data, no exceptions",Accepted; zero exceptions; register contains header only,Exit 0; exceptions: 0; register rows: 0,PASS,validation/logs/T05.log
